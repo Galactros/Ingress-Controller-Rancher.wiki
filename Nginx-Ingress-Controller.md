@@ -18,11 +18,9 @@
 ## 4. Install and Configure Cert-Manager
 
 * Install the CustomResourceDefinition resources separately
-
 **kubectl apply --validate=false -f https://raw.githubusercontent.com/jetstack/cert-manager/v0.13.0/deploy/manifests/00-crds.yaml**
 
 * Label the games namespace to disable resource validation
-
 **kubectl label namespace games certmanager.k8s.io/disable-validation=true**
 
 * Add Jetstack Helm Repo catalog in Rancher Server: https://charts.jetstack.io
