@@ -76,7 +76,7 @@ spec:
 * Search for Cert-Manager in Catalogs
 * See the version is equal the CustomResourceDefinition command
 * Add a answer **ingressShim.defaultIssuerName: letsencrypt-staging**
-* Add a answer **ingressShim.defaultIssuerKind: ClusterIssue**
+* Add a answer **ingressShim.defaultIssuerKind: ClusterIssuer**
 * Add two answers **webhook.enabled: false** and **global.leaderElection.namespace: cert-manager** because deploy bug in Rancher
 * After deploy change answer **webhook.enabled: true**
 
