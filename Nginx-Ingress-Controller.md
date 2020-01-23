@@ -32,7 +32,7 @@ spec:
     ## The ACME server URL
     server: https://acme-staging-v02.api.letsencrypt.org/directory
     # Email address used for ACME registration
-    email: youremail@email.com
+    email: YOUREMAIL@EMAIL.COM
     # Name of a secret used to store the ACME account private key
     privateKeySecretRef:
       name: letsencrypt-staging
@@ -54,7 +54,7 @@ spec:
     ## The ACME server URL
     server: https://acme-v02.api.letsencrypt.org/directory
     # Email address used for ACME registration
-    email: youremail@email.com
+    email: YOUREMAIL@EMAIL.COM
     # Name of a secret used to store the ACME account private key
     privateKeySecretRef:
       name: letsencrypt-prod
@@ -79,3 +79,35 @@ spec:
 * Add a answer **ingressShim.defaultIssuerKind: ClusterIssue**
 * Add two answers **webhook.enabled: false** and **global.leaderElection.namespace: cert-manager** because deploy bug in Rancher
 * After deploy change answer **webhook.enabled: true**
+
+## 6. Install and Configure Games-Ingress
+
+* Import games-ingress-2048 via "Import Yaml" in Load Balacing tab in Resources
+
+```
+apiVersion: extensions/v1beta1
+kind: Ingress
+metadata:
+  name:	games-ingress-2048
+  namespace: games
+  annotations:
+    kubernetes.io/ingress.class: games
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/tls-acme: "true"
+    nginx.ingress.kubernetes.io/rewrite-target: /$2
+    cert-manager.io/cluster-issuer: letsencrypt-staging
+    cert-manager.io/acme-challenge-type: http01
+spec:
+  tls:
+  - hosts: 
+    - GAMES.YOURDOMAIN.COM
+    secretName: games-secret
+  rules:
+  - host: GAMES.YOURDOMAIN.COM
+    http:
+      paths:
+      - backend:
+          serviceName: game-2048
+          servicePort: 80
+        path: /2048(/|$)(.*)
+```
