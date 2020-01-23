@@ -114,12 +114,12 @@ spec:
         path: /2048(/|$)(.*)
 ```
 
-## 6. Uninstall Cert Manager Resourses
+## 7. Uninstall Cert Manager Resourses
 
 * Ensure that all cert-manager resources that have been created by users have been deleted
 **kubectl get Issuers,ClusterIssuers,Certificates,CertificateRequests,Orders,Challenges --all-namespaces**
 
-* Delete resources with below command
+* Delete resources with below command:
 **kubectl delete clusterissuer.cert-manager.io/letsencrypt-prod**
 
 * Delete the installation manifests using a link to your currently running version v0.13.0 like so:
