@@ -12,3 +12,28 @@
 * Search for Nginx-Ingress in Catalogs
 * Change Name for games-nginx-ingress and namespace for games
 * Add a answer **controller.ingressClass: games**
+
+## 4. Cluster Issuer
+
+* Add two cluster issues via Import Yaml in tab Resourses in Rancher Server
+* Add letsencrypt-staging issue
+
+`
+apiVersion: certmanager.k8s.io/v1alpha1
+kind: ClusterIssuer
+metadata:
+ labels:
+   name: letsencrypt-staging
+ name: letsencrypt-staging
+spec:
+  acme:
+    ## The ACME server URL
+    server: https://acme-staging-v02.api.letsencrypt.org/directory
+    # Email address used for ACME registration
+    email: youremail@email.com
+    # Name of a secret used to store the ACME account private key
+    privateKeySecretRef:
+      name: letsencrypt-staging
+    # Enable HTTP01 validations
+    http01: {}
+`
