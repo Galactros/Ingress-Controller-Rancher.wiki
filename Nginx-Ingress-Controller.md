@@ -99,18 +99,15 @@ metadata:
   namespace: games
   annotations:
     kubernetes.io/ingress.class: games
-    nginx.ingress.kubernetes.io/ssl-redirect: "true"
-    nginx.ingress.kubernetes.io/tls-acme: "true"
     nginx.ingress.kubernetes.io/rewrite-target: /$2
     cert-manager.io/cluster-issuer: letsencrypt-staging
-    cert-manager.io/acme-challenge-type: http01
 spec:
   tls:
   - hosts: 
     - GAMES.YOURDOMAIN.COM
     secretName: games-secret
   rules:
-  - host: GAMES.YOURDOMAIN.COM
+  - host: games.itecdomain.com.br
     http:
       paths:
       - backend:
