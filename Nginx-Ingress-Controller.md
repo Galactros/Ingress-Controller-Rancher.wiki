@@ -15,7 +15,25 @@
 * Configure dns for games-nginx-ingress. See external Ip in Tab LoadBalancer in Resourses through "View/Edit Yaml"
 * Configure dns in Azure Dns
 
-## 4. Cluster Issuer
+## 4. Install and Configure Cert-Manager
+
+* Install the CustomResourceDefinition resources separately
+
+**kubectl apply --validate=false -f https://raw.githubusercontent.com/jetstack/cert-manager/v0.13.0/deploy/manifests/00-crds.yaml**
+
+* Label the games namespace to disable resource validation
+
+**kubectl label namespace games certmanager.k8s.io/disable-validation=true**
+
+* Add Jetstack Helm Repo catalog in Rancher Server: https://charts.jetstack.io
+* Search for Cert-Manager in Catalogs
+* See the version is equal the CustomResourceDefinition command
+* Add a answer **ingressShim.defaultIssuerName: letsencrypt-staging**
+* Add a answer **ingressShim.defaultIssuerKind: ClusterIssuer**
+* Add two answers **webhook.enabled: false** and **global.leaderElection.namespace: cert-manager** because deploy bug in Rancher
+* After deploy change answer **webhook.enabled: true**
+
+## 5. Cluster Issuer
 
 * Add two cluster issues via Import Yaml in tab Resourses in Rancher Server
 * Add letsencrypt-staging issue
@@ -62,23 +80,6 @@ spec:
     http01: {}
 ```
 
-## 5. Install and Configure Cert-Manager
-
-* Install the CustomResourceDefinition resources separately
-
-**kubectl apply --validate=false -f https://raw.githubusercontent.com/jetstack/cert-manager/v0.13.0/deploy/manifests/00-crds.yaml**
-
-* Label the games namespace to disable resource validation
-
-**kubectl label namespace games certmanager.k8s.io/disable-validation=true**
-
-* Add Jetstack Helm Repo catalog in Rancher Server: https://charts.jetstack.io
-* Search for Cert-Manager in Catalogs
-* See the version is equal the CustomResourceDefinition command
-* Add a answer **ingressShim.defaultIssuerName: letsencrypt-staging**
-* Add a answer **ingressShim.defaultIssuerKind: ClusterIssuer**
-* Add two answers **webhook.enabled: false** and **global.leaderElection.namespace: cert-manager** because deploy bug in Rancher
-* After deploy change answer **webhook.enabled: true**
 
 ## 6. Install and Configure Games-Ingress
 
