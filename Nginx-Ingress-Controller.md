@@ -63,3 +63,19 @@ spec:
 ```
 
 ## 5. Install and Configure Cert-Manager
+
+* Install the CustomResourceDefinition resources separately
+
+**kubectl apply --validate=false -f https://raw.githubusercontent.com/jetstack/cert-manager/v0.13.0/deploy/manifests/00-crds.yaml**
+
+* Label the games namespace to disable resource validation
+
+**kubectl label namespace games certmanager.k8s.io/disable-validation=true**
+
+* Add Jetstack Helm Repo catalog in Rancher Server: https://charts.jetstack.io
+* Search for Cert-Manager in Catalogs
+* See the version is equal the CustomResourceDefinition command
+* Add a answer **ingressShim.defaultIssuerName: letsencrypt-staging**
+* Add a answer **ingressShim.defaultIssuerKind: ClusterIssue**
+* Add two answers **webhook.enabled: disable** and **global.leaderElection.namespace: cert-manager** because deploy bug in Rancher
+* After deploy change answer **webhook.enabled: enable**
