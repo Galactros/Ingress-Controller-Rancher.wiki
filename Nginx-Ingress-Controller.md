@@ -77,5 +77,5 @@ spec:
 * See the version is equal the CustomResourceDefinition command
 * Add a answer **ingressShim.defaultIssuerName: letsencrypt-staging**
 * Add a answer **ingressShim.defaultIssuerKind: ClusterIssue**
-* Add two answers **webhook.enabled: disable** and **global.leaderElection.namespace: cert-manager** because deploy bug in Rancher
-* After deploy change answer **webhook.enabled: enable**
+* Add two answers **webhook.enabled: false** and **global.leaderElection.namespace: cert-manager** because deploy bug in Rancher
+* After deploy change answer **webhook.enabled: true**
