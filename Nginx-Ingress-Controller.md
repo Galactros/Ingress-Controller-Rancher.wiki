@@ -39,7 +39,7 @@
 * Add letsencrypt-staging issue
 
 ```
-apiVersion: certmanager.k8s.io/v1alpha1
+apiVersion: cert-manager.io/v1alpha2
 kind: ClusterIssuer
 metadata:
  labels:
@@ -61,7 +61,7 @@ spec:
 * Add letsencrypt-prod issue
 
 ```
-apiVersion: certmanager.k8s.io/v1alpha1
+apiVersion: cert-manager.io/v1alpha2
 kind: ClusterIssuer
 metadata:
  labels:
