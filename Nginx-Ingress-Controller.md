@@ -18,7 +18,7 @@
 * Add two cluster issues via Import Yaml in tab Resourses in Rancher Server
 * Add letsencrypt-staging issue
 
-`
+```
 apiVersion: certmanager.k8s.io/v1alpha1
 kind: ClusterIssuer
 metadata:
@@ -36,4 +36,26 @@ spec:
       name: letsencrypt-staging
     # Enable HTTP01 validations
     http01: {}
-`
+```
+
+* Add letsencrypt-prod issue
+
+```
+apiVersion: certmanager.k8s.io/v1alpha1
+kind: ClusterIssuer
+metadata:
+ labels:
+   name: letsencrypt-prod
+ name: letsencrypt-prod
+spec:
+  acme:
+    ## The ACME server URL
+    server: https://acme-v02.api.letsencrypt.org/directory
+    # Email address used for ACME registration
+    email: youremail@email.com
+    # Name of a secret used to store the ACME account private key
+    privateKeySecretRef:
+      name: letsencrypt-prod
+    # Enable HTTP01 validations
+    http01: {}
+```
