@@ -55,7 +55,10 @@ spec:
     privateKeySecretRef:
       name: letsencrypt-staging
     # Enable HTTP01 validations
-    http01: {}
+    solvers:
+    - http01:
+        ingress:
+          class: games
 ```
 
 * Add letsencrypt-prod issue
@@ -77,7 +80,10 @@ spec:
     privateKeySecretRef:
       name: letsencrypt-prod
     # Enable HTTP01 validations
-    http01: {}
+    solvers:
+    - http01:
+        ingress:
+          class: games
 ```
 
 
