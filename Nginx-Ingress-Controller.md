@@ -12,6 +12,8 @@
 * Search for Nginx-Ingress in Catalogs
 * Change Name for games-nginx-ingress and namespace for games
 * Add a answer **controller.ingressClass: games**
+* Configure dns for games-nginx-ingress. See external Ip in Tab LoadBalancer in Resourses through "View/Edit Yaml"
+* Configure dns in Azure Dns
 
 ## 4. Cluster Issuer
 
@@ -59,3 +61,5 @@ spec:
     # Enable HTTP01 validations
     http01: {}
 ```
+
+## 5. Install and Configure Cert-Manager
