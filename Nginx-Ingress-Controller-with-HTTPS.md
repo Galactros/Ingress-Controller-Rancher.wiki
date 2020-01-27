@@ -105,7 +105,7 @@ spec:
     - GAMES.YOURDOMAIN.COM
     secretName: games-secret
   rules:
-  - host: games.itecdomain.com.br
+  - host: GAMES.YOURDOMAIN.COM
     http:
       paths:
       - backend:
