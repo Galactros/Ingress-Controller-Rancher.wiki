@@ -34,7 +34,7 @@
 ## 5. Cluster Issuer
 
 * Add two cluster issues via Import Yaml in tab Resourses in Rancher Server
-* Add letsencrypt-staging issue
+* Add letsencrypt-staging issue with http01
 
 ```
 apiVersion: cert-manager.io/v1alpha2
@@ -59,7 +59,7 @@ spec:
           class: games
 ```
 
-* Add letsencrypt-prod issue
+* Add letsencrypt-prod issue with http01
 
 ```
 apiVersion: cert-manager.io/v1alpha2
@@ -84,6 +84,75 @@ spec:
           class: games
 ```
 
+* Add letsencrypt-staging issue with dns01 Azure
+
+```
+apiVersion: cert-manager.io/v1alpha2
+kind: ClusterIssuer
+metadata:
+ labels:
+   name: letsencrypt-staging
+ name: letsencrypt-staging
+spec:
+  acme:
+    ## The ACME server URL
+    server: https://acme-staging-v02.api.letsencrypt.org/directory
+    # Email address used for ACME registration
+    email: YOUREMAIL@EMAIL.COM
+    # Name of a secret used to store the ACME account private key
+    privateKeySecretRef:
+      name: letsencrypt-staging
+    # Enable HTTP01 validations
+    solvers:
+    - dns01:
+        azuredns:
+          clientID: AZURE_CERT_MANAGER_SP_APP_ID
+          clientSecretSecretRef:
+          # The following is the secret we created in Kubernetes. Issuer will use this to present challenge to Azure DNS.
+            name: azuredns-config
+            key: client-secret
+          subscriptionID: AZURE_SUBSCRIPTION_ID
+          tenantID: AZURE_TENANT_ID
+          resourceGroupName: AZURE_DNS_ZONE_RESOURCE_GROUP
+          hostedZoneName: AZURE_DNS_ZONE
+          # Azure Cloud Environment, default to AzurePublicCloud
+          environment: AzurePublicCloud
+```
+
+* Add letsencrypt-prod issue with dns01 Azure
+
+```
+apiVersion: cert-manager.io/v1alpha2
+kind: ClusterIssuer
+metadata:
+ labels:
+   name: letsencrypt-prod
+ name: letsencrypt-prod
+spec:
+  acme:
+    ## The ACME server URL
+    server: https://acme-v02.api.letsencrypt.org/directory
+    # Email address used for ACME registration
+    email: YOUREMAIL@EMAIL.COM
+    # Name of a secret used to store the ACME account private key
+    privateKeySecretRef:
+      name: letsencrypt-prod
+    # Enable HTTP01 validations
+    solvers:
+    - dns01:
+        azuredns:
+          clientID: AZURE_CERT_MANAGER_SP_APP_ID
+          clientSecretSecretRef:
+          # The following is the secret we created in Kubernetes. Issuer will use this to present challenge to Azure DNS.
+            name: azuredns-config
+            key: client-secret
+          subscriptionID: AZURE_SUBSCRIPTION_ID
+          tenantID: AZURE_TENANT_ID
+          resourceGroupName: AZURE_DNS_ZONE_RESOURCE_GROUP
+          hostedZoneName: AZURE_DNS_ZONE
+          # Azure Cloud Environment, default to AzurePublicCloud
+          environment: AzurePublicCloud
+```
 
 ## 6. Install and Configure Games-Ingress
 
